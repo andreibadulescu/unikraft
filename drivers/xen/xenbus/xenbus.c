@@ -175,10 +175,22 @@ out:
 	return err;
 }
 
+int uk_xenbus_probe_devtype(const char *devtype)
+{
+	UK_ASSERT(devtype != NULL);
+
+	return xenbus_probe_device_type(devtype);
+}
+
 static int xenbus_probe(void)
 {
 	char **devtypes;
 	int err, saved_err = 0;
+
+#if CONFIG_LIBXENBUS_DEFER_PROBE
+	uk_pr_info("Xenbus probe deferred\n");
+	return 0;
+#endif
 
 	uk_pr_info("Probe Xenbus\n");
 

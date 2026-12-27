@@ -153,4 +153,14 @@ void *uk_xb_malloc(size_t size);
 void *uk_xb_calloc(size_t nmemb, size_t size);
 void  uk_xb_free(void *ptr);
 
+/**
+ * Attaches the devices of one type that are found under device/<devtype>
+ * in xenstore and are still initialising. Meant for
+ * CONFIG_LIBXENBUS_DEFER_PROBE, where nothing is probed at boot.
+ *
+ * @param devtype Device type as named in xenstore, e.g. "9pfs"
+ * @return 0 on success, a negative errno value otherwise
+ */
+int uk_xenbus_probe_devtype(const char *devtype);
+
 #endif /* __UK_XENBUS_H__ */

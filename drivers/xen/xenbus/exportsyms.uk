@@ -7,6 +7,7 @@ uk_xenbus_read_driver_state
 uk_xenbus_switch_state
 uk_xenbus_wait_for_state_change
 _xenbus_register_driver
+uk_xenbus_probe_devtype
 uk_xb_malloc
 uk_xb_calloc
 uk_xb_free

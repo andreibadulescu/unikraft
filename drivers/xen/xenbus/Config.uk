@@ -12,3 +12,13 @@ config LIBXENBUS
 	help
 		Registers Xenbus as bus driver to libukbus and provides a
 		XenStore communication API for Xen drivers
+
+config LIBXENBUS_DEFER_PROBE
+	bool "Do not probe devices at boot"
+	depends on LIBXENBUS
+	help
+		Skip the Xenbus device probe at boot. Devices are attached
+		later, with uk_xenbus_probe_devtype(). Use this when the
+		unikernel is itself the xenstore domain: xenstored is not
+		running yet at boot, so the probe would wait forever for a
+		reply.
