@@ -236,6 +236,13 @@ static __inline__ paddr_t machine_to_phys(maddr_t machine)
 })
 #define virtual_to_mfn(_virt)	   pte_to_mfn(virtual_to_pte(_virt))
 
+int do_map_frames(unsigned long va,
+		const unsigned long *mfns, unsigned long n,
+		unsigned long stride, unsigned long incr,
+		domid_t id, int *err, unsigned long prot,
+		struct uk_alloc *a);
+unsigned long allocate_ondemand(unsigned long n, unsigned long align);
+int unmap_frames(unsigned long va, unsigned long num_frames);
 void *map_frames_ex(const unsigned long *mfns, unsigned long n,
 		unsigned long stride, unsigned long incr,
 		unsigned long alignment,

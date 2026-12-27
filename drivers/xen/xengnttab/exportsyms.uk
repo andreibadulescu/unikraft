@@ -8,3 +8,8 @@ gnttab_end_transfer
 gnttab_end_access
 gnttabop_error
 gnttab_arch_init
+gntmap_init
+gntmap_fini
+gntmap_set_max_grants
+gntmap_map_grant_refs
+gntmap_munmap

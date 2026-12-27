@@ -1,7 +1,6 @@
 config LIBXENGNTTAB
 	bool "xengnttab: Xen Grant Table"
 	select LIBXENHEADERS
-	select LIBXENBUS
 	select LIBUKALLOC
 	select LIBUKLOCK
 	select LIBUKLOCK_SEMAPHORE
